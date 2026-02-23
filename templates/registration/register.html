@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Реєстрація{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h4 class="mb-0">Реєстрація учня</h4>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <h6 class="text-muted text-uppercase mb-3">Особисті дані</h6>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ user_form.first_name.label }}</label>
+              {{ user_form.first_name }}
+              {% if user_form.first_name.errors %}
+                <div class="text-danger small">{{ user_form.first_name.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ user_form.last_name.label }}</label>
+              {{ user_form.last_name }}
+              {% if user_form.last_name.errors %}
+                <div class="text-danger small">{{ user_form.last_name.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label">{{ user_form.email.label }}</label>
+            {{ user_form.email }}
+            {% if user_form.email.errors %}
+              <div class="text-danger small">{{ user_form.email.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="row g-3 mt-0">
+            <div class="col-md-6 mt-3">
+              <label class="form-label">{{ user_form.age.label }}</label>
+              {{ user_form.age }}
+              <div class="form-text">Від 12 до 18 років</div>
+              {% if user_form.age.errors %}
+                <div class="text-danger small">{{ user_form.age.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">{{ user_form.phone.label }}</label>
+              {{ user_form.phone }}
+              <div class="form-text">Формат: +380XXXXXXXXX</div>
+              {% if user_form.phone.errors %}
+                <div class="text-danger small">{{ user_form.phone.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <hr class="my-4">
+          <h6 class="text-muted text-uppercase mb-3">Обліковий запис</h6>
+
+          <div class="mb-3">
+            <label class="form-label">{{ user_form.username.label }}</label>
+            {{ user_form.username }}
+            {% if user_form.username.errors %}
+              <div class="text-danger small">{{ user_form.username.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ user_form.password1.label }}</label>
+              {{ user_form.password1 }}
+              {% if user_form.password1.errors %}
+                <div class="text-danger small">{{ user_form.password1.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ user_form.password2.label }}</label>
+              {{ user_form.password2 }}
+              {% if user_form.password2.errors %}
+                <div class="text-danger small">{{ user_form.password2.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <hr class="my-4">
+          <h6 class="text-muted text-uppercase mb-2">Вибір курсів (до 3-х)</h6>
+          <p class="text-muted small mb-3">Курси і пріоритети мають бути унікальними.</p>
+
+          {% if formset.non_form_errors %}
+            <div class="alert alert-danger">
+              {% for error in formset.non_form_errors %}{{ error }}<br>{% endfor %}
+            </div>
+          {% endif %}
+
+          {{ formset.management_form }}
+
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>#</th><th>Курс</th><th>Пріоритет</th></tr>
+            </thead>
+            <tbody>
+              {% for form in formset %}
+              <tr>
+                <td class="text-center align-middle">{{ forloop.counter }}</td>
+                <td>
+                  {{ form.course }}
+                  {% for error in form.course.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                  {% endfor %}
+                </td>
+                <td>
+                  {{ form.priority }}
+                  {% for error in form.priority.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                  {% endfor %}
+                  {% for error in form.non_field_errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                  {% endfor %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-dark btn-lg">Зареєструватись</button>
+          </div>
+
+        </form>
+      </div>
+      <div class="card-footer text-center text-muted">
+        Вже маєш обліковий запис? <a href="{% url 'login' %}">Увійти</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
